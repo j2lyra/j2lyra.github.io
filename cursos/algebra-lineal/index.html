@@ -36,7 +36,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="../../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../../">
-<link href="../../cursos/algebra-lineal/01-lenguaje.html" rel="next">
+<link href="../../cursos/algebra-lineal/01-01-geometria-sistemas.html" rel="next">
 <script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
@@ -77,6 +77,35 @@ ul.task-list li input[type="checkbox"] {
 }</script>
 <style>html{ scroll-behavior: smooth; }</style>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 <link rel="stylesheet" href="../../styles.css">
 </head>
@@ -154,14 +183,208 @@ ul.task-list li input[type="checkbox"] {
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-1-label">Unidad 1. Fundamentos matemáticos</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Unidad 1. Sistemas de ecuaciones y matrices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../cursos/algebra-lineal/01-lenguaje.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">1.1 Conjuntos, relaciones y funciones</span></a>
+  <a href="../../cursos/algebra-lineal/01-01-geometria-sistemas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Geometría de los sistemas lineales</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../cursos/algebra-lineal/01-02-eliminacion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Eliminación gaussiana y matrices aumentadas</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../cursos/algebra-lineal/01-03-rango-soluciones.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Pivotes, rango y clasificación de soluciones</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../cursos/algebra-lineal/01-04-producto-inversa-lu.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Productos, inversas y factorización LU</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Unidad 2. Espacios vectoriales y subespacios</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../cursos/algebra-lineal/02-01-espacios.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Espacios vectoriales y cuerpos</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../cursos/algebra-lineal/02-02-subespacios.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Subespacios y combinaciones lineales</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../cursos/algebra-lineal/02-03-independencia-bases.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Independencia lineal, bases y dimensión</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../cursos/algebra-lineal/02-04-cuatro-subespacios.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Los cuatro subespacios fundamentales</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Unidad 3. Transformaciones lineales</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../cursos/algebra-lineal/03-01-transformaciones.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Transformaciones lineales y geometría</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../cursos/algebra-lineal/03-02-representacion-cambio.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Matrices de transformaciones y cambio de base</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../cursos/algebra-lineal/03-03-isomorfismos.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Isomorfismos, composición y semejanza</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Unidad 4. Determinantes y polinomios</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../cursos/algebra-lineal/04-01-determinantes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Determinantes e invertibilidad</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../cursos/algebra-lineal/04-02-polinomios.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Polinomios, operadores y raíces</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Unidad 5. Valores propios y sistemas dinámicos</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../cursos/algebra-lineal/05-01-espectro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Valores propios y vectores propios</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../cursos/algebra-lineal/05-02-diagonalizacion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Diagonalización y potencias de matrices</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../cursos/algebra-lineal/05-03-simetricas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Matrices simétricas y formas cuadráticas</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Unidad 6. Producto interno y aproximación</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../cursos/algebra-lineal/06-01-ortogonalidad.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Producto interno, norma y ortogonalidad</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../cursos/algebra-lineal/06-02-proyecciones.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Proyecciones y mínimos cuadrados</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../cursos/algebra-lineal/06-03-gram-schmidt-qr.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Ortonormalización y factorización QR</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">Unidad 7. Aplicaciones geométricas y computacionales</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../cursos/algebra-lineal/07-01-robotica.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Transformaciones homogéneas y robótica</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../cursos/algebra-lineal/07-02-animacion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Geometría, animación y proyecciones</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../cursos/algebra-lineal/07-03-svd.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Descomposición en valores singulares</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-8-label">Unidad 8. Síntesis, evaluación y profundización</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../cursos/algebra-lineal/08-01-proyecto.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Proyecto integrador de ingeniería</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../cursos/algebra-lineal/08-02-temas-avanzados.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Itinerarios de profundización</span></a>
   </div>
 </li>
       </ul>
@@ -175,15 +398,13 @@ ul.task-list li input[type="checkbox"] {
         <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">On this page</h2>
    
-  <ul>
-  <li><a href="#presentación-del-curso" id="toc-presentación-del-curso" class="nav-link active" data-scroll-target="#presentación-del-curso">Presentación del curso</a>
   <ul class="collapse">
-  <li><a href="#objetivos-de-aprendizaje" id="toc-objetivos-de-aprendizaje" class="nav-link" data-scroll-target="#objetivos-de-aprendizaje">Objetivos de aprendizaje</a></li>
-  <li><a href="#contenido-del-curso" id="toc-contenido-del-curso" class="nav-link" data-scroll-target="#contenido-del-curso">Contenido del curso</a></li>
-  <li><a href="#metodología" id="toc-metodología" class="nav-link" data-scroll-target="#metodología">Metodología</a></li>
-  <li><a href="#bibliografía-principal" id="toc-bibliografía-principal" class="nav-link" data-scroll-target="#bibliografía-principal">Bibliografía principal</a></li>
-  <li><a href="#recursos" id="toc-recursos" class="nav-link" data-scroll-target="#recursos">Recursos</a></li>
-  </ul></li>
+  <li><a href="#presentación" id="toc-presentación" class="nav-link active" data-scroll-target="#presentación">Presentación</a></li>
+  <li><a href="#objetivos" id="toc-objetivos" class="nav-link" data-scroll-target="#objetivos">Objetivos</a></li>
+  <li><a href="#programa" id="toc-programa" class="nav-link" data-scroll-target="#programa">Programa</a></li>
+  <li><a href="#estructura-de-cada-lección" id="toc-estructura-de-cada-lección" class="nav-link" data-scroll-target="#estructura-de-cada-lección">Estructura de cada lección</a></li>
+  <li><a href="#evaluación-sugerida" id="toc-evaluación-sugerida" class="nav-link" data-scroll-target="#evaluación-sugerida">Evaluación sugerida</a></li>
+  <li><a href="#referencias" id="toc-referencias" class="nav-link" data-scroll-target="#referencias">Referencias</a></li>
   </ul>
 </nav>
     </div>
@@ -193,6 +414,7 @@ ul.task-list li input[type="checkbox"] {
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">Álgebra Lineal</h1>
+<p class="subtitle lead">Fundamentos, estructuras, geometría y aplicaciones</p>
 </div>
 
 
@@ -209,119 +431,131 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p><a href="../../cursos.html">← Volver a cursos</a></p>
-<section id="presentación-del-curso" class="level2">
-<h2 class="anchored" data-anchor-id="presentación-del-curso">Presentación del curso</h2>
-<p>El álgebra lineal constituye uno de los lenguajes fundamentales de las matemáticas y de sus aplicaciones en ciencias, ingeniería y computación. Sus conceptos permiten estudiar estructuras, representar relaciones y describir transformaciones que aparecen en una gran variedad de problemas.</p>
-<p>Este curso busca desarrollar una comprensión profunda de los conceptos del álgebra lineal mediante tres enfoques complementarios: <strong>formal, intuitivo y aplicado</strong>.</p>
-<p>Tomaremos como referencia principal el libro <em>Linear Algebra</em>, de Kenneth Hoffman y Ray Kunze, especialmente por su tratamiento formal de los espacios vectoriales y las transformaciones lineales. Sin embargo, el curso no seguirá necesariamente el orden ni el nivel de abstracción del texto.</p>
-<p>Se dará especial importancia a la comprensión del lenguaje matemático: aprenderemos a interpretar definiciones, proposiciones y teoremas, identificando sus hipótesis, conclusiones y relaciones lógicas. Buscaremos que los estudiantes comprendan tanto el significado de los resultados como las condiciones bajo las cuales son válidos.</p>
-<p>Al mismo tiempo, desarrollaremos una intuición geométrica y computacional de los conceptos mediante visualizaciones, experimentos numéricos y ejemplos aplicados.</p>
-<p>Aunque la demostración matemática es fundamental para comprender la estructura lógica de la disciplina, <strong>el curso no estará centrado en la elaboración de demostraciones formales extensas</strong>. Se incluirán demostraciones seleccionadas como material complementario, disponibles para quienes deseen profundizar en los fundamentos teóricos.</p>
-<section id="objetivos-de-aprendizaje" class="level3">
-<h3 class="anchored" data-anchor-id="objetivos-de-aprendizaje">Objetivos de aprendizaje</h3>
-<p>Al finalizar el curso, se espera que los estudiantes puedan:</p>
-<ol type="1">
-<li>Interpretar y utilizar correctamente el lenguaje formal del álgebra lineal.</li>
-<li>Comprender las relaciones entre vectores, matrices, espacios vectoriales y transformaciones lineales.</li>
-<li>Desarrollar interpretaciones geométricas y computacionales de los principales conceptos.</li>
-<li>Reconocer las hipótesis y conclusiones de definiciones y teoremas.</li>
-<li>Aplicar herramientas del álgebra lineal a problemas de robótica, software y animación.</li>
-<li>Utilizar herramientas computacionales para explorar, verificar e interpretar resultados.</li>
-</ol>
+<section id="presentación" class="level2">
+<h2 class="anchored" data-anchor-id="presentación">Presentación</h2>
+<p>Este curso combina el tratamiento estructural de <strong>Hoffman y Kunze</strong> con la intuición matricial y la orientación aplicada del <strong>18.06 de Gilbert Strang (MIT)</strong>. La primera unidad empieza con <strong>sistemas lineales</strong>, no con un repaso aislado de conjuntos. Introduciremos la notación y las propiedades algebraicas cuando sean necesarias para formular y comprobar resultados.</p>
+<p>El propósito es aprender a <strong>leer definiciones, interpretar teoremas, resolver problemas numéricos y reconocer los límites de los modelos</strong>. Las demostraciones seleccionadas se ofrecen en apartados desplegables, sin renunciar a la precisión de hipótesis y conclusiones.</p>
 </section>
-<section id="contenido-del-curso" class="level3">
-<h3 class="anchored" data-anchor-id="contenido-del-curso">Contenido del curso</h3>
-<section id="unidad-1.-lenguaje-matemático-y-sistemas-lineales" class="level4">
-<h4 class="anchored" data-anchor-id="unidad-1.-lenguaje-matemático-y-sistemas-lineales">Unidad 1. Lenguaje matemático y sistemas lineales</h4>
+<section id="objetivos" class="level2">
+<h2 class="anchored" data-anchor-id="objetivos">Objetivos</h2>
 <ul>
-<li>Conjuntos, funciones, relaciones y notación matemática.</li>
-<li>Proposiciones, cuantificadores e implicaciones lógicas.</li>
-<li>Definiciones, teoremas y estructura de una demostración.</li>
-<li>Sistemas de ecuaciones lineales.</li>
-<li>Matrices y operaciones elementales.</li>
-<li>Eliminación de Gauss y Gauss-Jordan.</li>
+<li>Comprender estructuras y transformaciones lineales sobre <span class="math inline">\(\mathbb R\)</span> y, cuando corresponda, <span class="math inline">\(\mathbb C\)</span>.</li>
+<li>Relacionar sistemas, matrices, espacios vectoriales, subespacios y transformaciones.</li>
+<li>Justificar cálculos y detectar supuestos de invertibilidad, rango e independencia.</li>
+<li>Interpretar geométricamente operaciones y propiedades.</li>
+<li>Aplicar métodos del álgebra lineal a robótica, software, simulación y animación.</li>
+<li>Explorar demostraciones como lectura optativa y herramienta de profundidad conceptual.</li>
 </ul>
-<p><strong>Aplicación:</strong> sistemas de ecuaciones para modelar relaciones entre variables en programación, robótica y simulación.</p>
 </section>
-<section id="unidad-2.-vectores-y-espacios-vectoriales" class="level4">
-<h4 class="anchored" data-anchor-id="unidad-2.-vectores-y-espacios-vectoriales">Unidad 2. Vectores y espacios vectoriales</h4>
+<section id="programa" class="level2">
+<h2 class="anchored" data-anchor-id="programa">Programa</h2>
+<section id="unidad-1.-sistemas-de-ecuaciones-y-matrices" class="level3">
+<h3 class="anchored" data-anchor-id="unidad-1.-sistemas-de-ecuaciones-y-matrices">Unidad 1. Sistemas de ecuaciones y matrices</h3>
 <ul>
-<li>Interpretación geométrica y algebraica de los vectores.</li>
-<li>Combinaciones lineales y espacio generado.</li>
-<li>Definición formal de espacio vectorial.</li>
-<li>Subespacios vectoriales.</li>
-<li>Dependencia e independencia lineal.</li>
-<li>Bases, coordenadas y dimensión.</li>
+<li><a href="../../cursos/algebra-lineal/01-01-geometria-sistemas.html">Geometría de los sistemas lineales</a></li>
+<li><a href="../../cursos/algebra-lineal/01-02-eliminacion.html">Eliminación gaussiana y matrices aumentadas</a></li>
+<li><a href="../../cursos/algebra-lineal/01-03-rango-soluciones.html">Pivotes, rango y clasificación de soluciones</a></li>
+<li><a href="../../cursos/algebra-lineal/01-04-producto-inversa-lu.html">Productos, inversas y factorización LU</a></li>
 </ul>
-<p><strong>Aplicación:</strong> representación de posiciones, velocidades y direcciones en sistemas robóticos y escenas tridimensionales.</p>
 </section>
-<section id="unidad-3.-transformaciones-lineales" class="level4">
-<h4 class="anchored" data-anchor-id="unidad-3.-transformaciones-lineales">Unidad 3. Transformaciones lineales</h4>
+<section id="unidad-2.-espacios-vectoriales-y-subespacios" class="level3">
+<h3 class="anchored" data-anchor-id="unidad-2.-espacios-vectoriales-y-subespacios">Unidad 2. Espacios vectoriales y subespacios</h3>
 <ul>
-<li>Funciones entre espacios vectoriales.</li>
-<li>Definición de transformación lineal.</li>
-<li>Núcleo e imagen.</li>
-<li>Representación matricial.</li>
-<li>Composición de transformaciones.</li>
-<li>Cambio de base.</li>
+<li><a href="../../cursos/algebra-lineal/02-01-espacios.html">Espacios vectoriales y cuerpos</a></li>
+<li><a href="../../cursos/algebra-lineal/02-02-subespacios.html">Subespacios y combinaciones lineales</a></li>
+<li><a href="../../cursos/algebra-lineal/02-03-independencia-bases.html">Independencia lineal, bases y dimensión</a></li>
+<li><a href="../../cursos/algebra-lineal/02-04-cuatro-subespacios.html">Los cuatro subespacios fundamentales</a></li>
 </ul>
-<p><strong>Aplicación:</strong> transformaciones geométricas, sistemas de coordenadas, gráficos por computadora y animación.</p>
 </section>
-<section id="unidad-4.-determinantes-y-sistemas-lineales" class="level4">
-<h4 class="anchored" data-anchor-id="unidad-4.-determinantes-y-sistemas-lineales">Unidad 4. Determinantes y sistemas lineales</h4>
+<section id="unidad-3.-transformaciones-lineales" class="level3">
+<h3 class="anchored" data-anchor-id="unidad-3.-transformaciones-lineales">Unidad 3. Transformaciones lineales</h3>
 <ul>
-<li>Interpretación algebraica y geométrica del determinante.</li>
-<li>Propiedades fundamentales.</li>
-<li>Matrices invertibles.</li>
-<li>Rango y soluciones de sistemas lineales.</li>
-<li>Interpretación geométrica de la invertibilidad.</li>
+<li><a href="../../cursos/algebra-lineal/03-01-transformaciones.html">Transformaciones lineales y geometría</a></li>
+<li><a href="../../cursos/algebra-lineal/03-02-representacion-cambio.html">Matrices de transformaciones y cambio de base</a></li>
+<li><a href="../../cursos/algebra-lineal/03-03-isomorfismos.html">Isomorfismos, composición y semejanza</a></li>
 </ul>
-<p><strong>Aplicación:</strong> deformaciones geométricas, cambios de orientación y resolución de sistemas en software científico.</p>
 </section>
-<section id="unidad-5.-valores-y-vectores-propios" class="level4">
-<h4 class="anchored" data-anchor-id="unidad-5.-valores-y-vectores-propios">Unidad 5. Valores y vectores propios</h4>
+<section id="unidad-4.-determinantes-y-polinomios" class="level3">
+<h3 class="anchored" data-anchor-id="unidad-4.-determinantes-y-polinomios">Unidad 4. Determinantes y polinomios</h3>
 <ul>
-<li>Valores y vectores propios.</li>
-<li>Polinomio característico.</li>
-<li>Diagonalización.</li>
-<li>Interpretación geométrica de los vectores propios.</li>
-<li>Sistemas dinámicos discretos.</li>
+<li><a href="../../cursos/algebra-lineal/04-01-determinantes.html">Determinantes e invertibilidad</a></li>
+<li><a href="../../cursos/algebra-lineal/04-02-polinomios.html">Polinomios, operadores y raíces</a></li>
 </ul>
-<p><strong>Aplicación:</strong> análisis de transformaciones, comportamiento de sistemas dinámicos y simulaciones computacionales.</p>
 </section>
-<section id="unidad-6.-producto-interno-y-ortogonalidad" class="level4">
-<h4 class="anchored" data-anchor-id="unidad-6.-producto-interno-y-ortogonalidad">Unidad 6. Producto interno y ortogonalidad</h4>
+<section id="unidad-5.-valores-propios-y-sistemas-dinámicos" class="level3">
+<h3 class="anchored" data-anchor-id="unidad-5.-valores-propios-y-sistemas-dinámicos">Unidad 5. Valores propios y sistemas dinámicos</h3>
 <ul>
-<li>Producto interno y norma.</li>
-<li>Ángulos y proyecciones.</li>
-<li>Ortogonalidad.</li>
-<li>Bases ortonormales.</li>
-<li>Proceso de Gram-Schmidt.</li>
-<li>Aproximación por mínimos cuadrados.</li>
+<li><a href="../../cursos/algebra-lineal/05-01-espectro.html">Valores propios y vectores propios</a></li>
+<li><a href="../../cursos/algebra-lineal/05-02-diagonalizacion.html">Diagonalización y potencias de matrices</a></li>
+<li><a href="../../cursos/algebra-lineal/05-03-simetricas.html">Matrices simétricas y formas cuadráticas</a></li>
 </ul>
-<p><strong>Aplicación:</strong> proyecciones geométricas, procesamiento de datos, orientación espacial y gráficos tridimensionales.</p>
-<hr>
+</section>
+<section id="unidad-6.-producto-interno-y-aproximación" class="level3">
+<h3 class="anchored" data-anchor-id="unidad-6.-producto-interno-y-aproximación">Unidad 6. Producto interno y aproximación</h3>
+<ul>
+<li><a href="../../cursos/algebra-lineal/06-01-ortogonalidad.html">Producto interno, norma y ortogonalidad</a></li>
+<li><a href="../../cursos/algebra-lineal/06-02-proyecciones.html">Proyecciones y mínimos cuadrados</a></li>
+<li><a href="../../cursos/algebra-lineal/06-03-gram-schmidt-qr.html">Ortonormalización y factorización QR</a></li>
+</ul>
+</section>
+<section id="unidad-7.-aplicaciones-geométricas-y-computacionales" class="level3">
+<h3 class="anchored" data-anchor-id="unidad-7.-aplicaciones-geométricas-y-computacionales">Unidad 7. Aplicaciones geométricas y computacionales</h3>
+<ul>
+<li><a href="../../cursos/algebra-lineal/07-01-robotica.html">Transformaciones homogéneas y robótica</a></li>
+<li><a href="../../cursos/algebra-lineal/07-02-animacion.html">Geometría, animación y proyecciones</a></li>
+<li><a href="../../cursos/algebra-lineal/07-03-svd.html">Descomposición en valores singulares</a></li>
+</ul>
+</section>
+<section id="unidad-8.-síntesis-evaluación-y-profundización" class="level3">
+<h3 class="anchored" data-anchor-id="unidad-8.-síntesis-evaluación-y-profundización">Unidad 8. Síntesis, evaluación y profundización</h3>
+<ul>
+<li><a href="../../cursos/algebra-lineal/08-01-proyecto.html">Proyecto integrador de ingeniería</a></li>
+<li><a href="../../cursos/algebra-lineal/08-02-temas-avanzados.html">Itinerarios de profundización</a></li>
+</ul>
 </section>
 </section>
-<section id="metodología" class="level3">
-<h3 class="anchored" data-anchor-id="metodología">Metodología</h3>
-<p>Cada tema se desarrollará a partir de cuatro componentes:</p>
-<p><strong>1. Intuición y exploración.</strong> Introduciremos los conceptos mediante problemas, visualizaciones geométricas, experimentos o situaciones concretas.</p>
-<p><strong>2. Formalización.</strong> Construiremos las definiciones y analizaremos sus propiedades utilizando lenguaje matemático preciso.</p>
-<p><strong>3. Aplicación.</strong> Resolveremos problemas vinculados con programación, robótica, animación y otras áreas de la ingeniería.</p>
-<p><strong>4. Profundización teórica.</strong> Se ofrecerán demostraciones y resultados complementarios para quienes deseen estudiar con mayor rigor la estructura matemática del tema.</p>
+<section id="estructura-de-cada-lección" class="level2">
+<h2 class="anchored" data-anchor-id="estructura-de-cada-lección">Estructura de cada lección</h2>
+<p>Cada página contiene definiciones matemáticamente precisas, interpretación intuitiva, un ejemplo desarrollado, conexión con ingeniería, actividades de cálculo y preguntas conceptuales. Las demostraciones se muestran en paneles desplegables. Las soluciones breves sirven para comprobar resultados, <strong>no sustituyen el desarrollo del procedimiento</strong>.</p>
 </section>
-<section id="bibliografía-principal" class="level3">
-<h3 class="anchored" data-anchor-id="bibliografía-principal">Bibliografía principal</h3>
-<p>Hoffman, K., &amp; Kunze, R. (1971). <em>Linear Algebra</em> (2.ª ed.). Prentice-Hall.</p>
+<section id="evaluación-sugerida" class="level2">
+<h2 class="anchored" data-anchor-id="evaluación-sugerida">Evaluación sugerida</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Componente</th>
+<th style="text-align: right;">Proporción</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Ejercicios y problemas individuales</td>
+<td style="text-align: right;">35%</td>
+</tr>
+<tr class="even">
+<td>Actividades de modelación / programación</td>
+<td style="text-align: right;">25%</td>
+</tr>
+<tr class="odd">
+<td>Evaluaciones escritas conceptuales y numéricas</td>
+<td style="text-align: right;">25%</td>
+</tr>
+<tr class="even">
+<td>Proyecto integrador</td>
+<td style="text-align: right;">15%</td>
+</tr>
+</tbody>
+</table>
 </section>
-<section id="recursos" class="level3">
-<h3 class="anchored" data-anchor-id="recursos">Recursos</h3>
-<p>Los materiales del curso incluirán notas teóricas, ejercicios, visualizaciones interactivas, ejemplos computacionales y demostraciones complementarias.</p>
+<section id="referencias" class="level2">
+<h2 class="anchored" data-anchor-id="referencias">Referencias</h2>
+<ul>
+<li>Hoffman, K. y Kunze, R. (1971). <em>Linear Algebra</em>. Segunda edición. Prentice-Hall.</li>
+<li>Strang, G. <a href="https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/download/"><em>18.06 Linear Algebra</em> (MIT OCW, 2010)</a>.</li>
+</ul>
+<p><strong>Correspondencia:</strong> las unidades 1–5 se apoyan en los capítulos 1–6 de Hoffman–Kunze; producto interno en el capítulo 8; temas de Jordan y formas bilineales en los capítulos 7 y 10. Ortogonalidad, QR, cuatro subespacios, mínimos cuadrados, SVD y aplicaciones reciben énfasis complementario de Strang.</p>
 
 
-</section>
 </section>
 
 </main> <!-- /main -->
@@ -805,8 +1039,8 @@ ul.task-list li input[type="checkbox"] {
   <div class="nav-page nav-page-previous">
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../../cursos/algebra-lineal/01-lenguaje.html" class="pagination-link" aria-label="1.1 Conjuntos, relaciones y funciones">
-        <span class="nav-page-text">1.1 Conjuntos, relaciones y funciones</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../../cursos/algebra-lineal/01-01-geometria-sistemas.html" class="pagination-link" aria-label="Geometría de los sistemas lineales">
+        <span class="nav-page-text">Geometría de los sistemas lineales</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
