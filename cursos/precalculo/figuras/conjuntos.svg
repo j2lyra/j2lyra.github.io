@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="499.19904pt" height="260.39952pt" viewBox="0 0 499.19904 260.39952" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-11-29T23:40:59.233068</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 260.39952 
+L 499.19904 260.39952 
+L 499.19904 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 25.127971 235.271549 
+L 474.071069 235.271549 
+L 474.071069 25.127971 
+L 25.127971 25.127971 
+L 25.127971 235.271549 
+z
+" clip-path="url(#p16d8465224)" style="fill: none; stroke: #64748b; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 201.839616 213.779592 
+C 224.005247 213.779592 245.266014 204.973094 260.939482 189.299626 
+C 276.61295 173.626158 285.419448 152.365391 285.419448 130.19976 
+C 285.419448 108.034129 276.61295 86.773362 260.939482 71.099894 
+C 245.266014 55.426426 224.005247 46.619928 201.839616 46.619928 
+C 179.673985 46.619928 158.413218 55.426426 142.73975 71.099894 
+C 127.066282 86.773362 118.259784 108.034129 118.259784 130.19976 
+C 118.259784 152.365391 127.066282 173.626158 142.73975 189.299626 
+C 158.413218 204.973094 179.673985 213.779592 201.839616 213.779592 
+z
+" clip-path="url(#p16d8465224)" style="fill: #175d9c; opacity: 0.25; stroke: #175d9c; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 297.359424 213.779592 
+C 319.525055 213.779592 340.785822 204.973094 356.45929 189.299626 
+C 372.132758 173.626158 380.939256 152.365391 380.939256 130.19976 
+C 380.939256 108.034129 372.132758 86.773362 356.45929 71.099894 
+C 340.785822 55.426426 319.525055 46.619928 297.359424 46.619928 
+C 275.193793 46.619928 253.933026 55.426426 238.259558 71.099894 
+C 222.58609 86.773362 213.779592 108.034129 213.779592 130.19976 
+C 213.779592 152.365391 222.58609 173.626158 238.259558 189.299626 
+C 253.933026 204.973094 275.193793 213.779592 297.359424 213.779592 
+z
+" clip-path="url(#p16d8465224)" style="fill: #138575; opacity: 0.25; stroke: #138575; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #26364a" x="37.067947" y="41.843938" transform="rotate(-0 37.067947 41.843938)">U</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #26364a" x="158.855702" y="70.49988" transform="rotate(-0 158.855702 70.49988)">A</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #26364a" x="340.343338" y="70.49988" transform="rotate(-0 340.343338 70.49988)">B</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #26364a" x="154.079712" y="130.19976" transform="rotate(-0 154.079712 130.19976)">Solo A</text>
+   </g>
+   <g id="text_5">
+    <!-- $A\cap B$ -->
+    <g style="fill: #26364a" transform="translate(235.84952 130.19976)">
+     <text>
+      <tspan x="0" y="-0.984375" style="font-style: oblique; font-size: 11px; font-family: 'DejaVu Sans'; fill: #26364a">A</tspan>
+      <tspan x="19.862305" y="-0.984375" style="font-style: oblique; font-size: 11px; font-family: 'DejaVu Sans'; fill: #26364a">B</tspan>
+      <tspan x="9.667969" y="-0.984375" style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #26364a">∩</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #26364a" x="345.119328" y="130.19976" transform="rotate(-0 345.119328 130.19976)">Solo B</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #26364a" x="402.431213" y="213.779592" transform="rotate(-0 402.431213 213.779592)">Fuera de A y B</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p16d8465224">
+   <rect x="10.8" y="10.8" width="477.59904" height="238.79952"/>
+  </clipPath>
+ </defs>
+</svg>

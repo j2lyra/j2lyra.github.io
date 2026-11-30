@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Estadística y Probabilidad – Matemáticas, Docencia e Investigación</title>
+<title>Estadística Inferencial – J2Lyra</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -36,7 +36,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="../../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../../">
-<link href="../../cursos/estadistica-inferencial/01-01-probabilidad-estadistica.html" rel="next">
+<link href="../../cursos/estadistica-inferencial/01-01-modelacion.html" rel="next">
 <script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
@@ -89,7 +89,7 @@ ul.task-list li input[type="checkbox"] {
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../../index.html">
-    <span class="navbar-title">Matemáticas, Docencia e Investigación</span>
+    <span class="navbar-title">J2Lyra</span>
     </a>
   </div>
           <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Navegación de palanca" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
@@ -155,25 +155,19 @@ ul.task-list li input[type="checkbox"] {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false">
- <span class="menu-text" id="quarto-sidebar-section-1-label">Unidad 1. Incertidumbre y modelación</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Unidad 1. Introducción a la probabilidad y la estadística</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
       <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../cursos/estadistica-inferencial/01-01-probabilidad-estadistica.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Probabilidad, estadística y preguntas inferenciales</span></a>
+  <a href="../../cursos/estadistica-inferencial/01-01-modelacion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Probabilidad, estadística y modelación</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../cursos/estadistica-inferencial/01-02-modelacion-validacion.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Modelación, incertidumbre y validación</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../../cursos/estadistica-inferencial/01-03-datos-muestreo.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Poblaciones, muestras y mecanismos de selección</span></a>
+  <a href="../../cursos/estadistica-inferencial/01-02-muestreo-descriptiva.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Poblaciones, muestras y descripción de datos</span></a>
   </div>
 </li>
       </ul>
@@ -186,20 +180,14 @@ ul.task-list li input[type="checkbox"] {
       <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../cursos/estadistica-inferencial/02-01-espacio-muestral.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Espacio muestral y eventos</span></a>
+  <a href="../../cursos/estadistica-inferencial/02-01-eventos.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Espacios muestrales, eventos y σ-álgebras</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../cursos/estadistica-inferencial/02-02-sigma-algebra.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Álgebras de eventos y medibilidad</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../../cursos/estadistica-inferencial/02-03-axiomas.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Medida de probabilidad y axiomas</span></a>
+  <a href="../../cursos/estadistica-inferencial/02-02-medida.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Medidas de probabilidad y sus axiomas</span></a>
   </div>
 </li>
       </ul>
@@ -207,19 +195,19 @@ ul.task-list li input[type="checkbox"] {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="false">
- <span class="menu-text" id="quarto-sidebar-section-3-label">Unidad 3. Espacios finitos y numerables</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Unidad 3. Espacios muestrales finitos y numerables</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
       <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../cursos/estadistica-inferencial/03-01-espacios-finitos.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Espacios finitos, uniformidad y conteo</span></a>
+  <a href="../../cursos/estadistica-inferencial/03-01-conteo.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Espacios finitos y técnicas de conteo</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../cursos/estadistica-inferencial/03-02-espacios-numerables.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Modelos numerables y series</span></a>
+  <a href="../../cursos/estadistica-inferencial/03-02-numerables.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Espacios numerables y probabilidad mediante series</span></a>
   </div>
 </li>
       </ul>
@@ -227,25 +215,19 @@ ul.task-list li input[type="checkbox"] {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false">
- <span class="menu-text" id="quarto-sidebar-section-4-label">Unidad 4. Probabilidad condicional y Bayes</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Unidad 4. Propiedades de la probabilidad</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
       <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../cursos/estadistica-inferencial/04-01-reglas.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Reglas elementales de probabilidad</span></a>
+  <a href="../../cursos/estadistica-inferencial/04-01-leyes-condicional.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Leyes de probabilidad y probabilidad condicional</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../cursos/estadistica-inferencial/04-02-condicional.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Condicional e independencia</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../../cursos/estadistica-inferencial/04-03-bayes.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Probabilidad total y Bayes</span></a>
+  <a href="../../cursos/estadistica-inferencial/04-02-independencia-bayes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Independencia, probabilidad total y Bayes</span></a>
   </div>
 </li>
       </ul>
@@ -253,31 +235,25 @@ ul.task-list li input[type="checkbox"] {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false">
- <span class="menu-text" id="quarto-sidebar-section-5-label">Unidad 5. Variables aleatorias y momentos</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Unidad 5. Variables aleatorias</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
       <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../cursos/estadistica-inferencial/05-01-variables-aleatorias.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Variables aleatorias y distribuciones</span></a>
+  <a href="../../cursos/estadistica-inferencial/05-01-variable-distribucion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Variables aleatorias y funciones de distribución</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../cursos/estadistica-inferencial/05-02-funciones-distribucion.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Masa, densidad y función de distribución</span></a>
+  <a href="../../cursos/estadistica-inferencial/05-02-transformaciones-momentos.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Transformaciones, esperanza y momentos</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../cursos/estadistica-inferencial/05-03-esperanza-varianza.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Esperanza, varianza y covarianza</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../../cursos/estadistica-inferencial/05-04-ley-grandes-numeros.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Chebyshev y ley de los grandes números</span></a>
+  <a href="../../cursos/estadistica-inferencial/05-03-conjuntas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Distribuciones conjuntas, independencia y covarianza</span></a>
   </div>
 </li>
       </ul>
@@ -285,25 +261,31 @@ ul.task-list li input[type="checkbox"] {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="false">
- <span class="menu-text" id="quarto-sidebar-section-6-label">Unidad 6. Distribuciones y ajuste</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Unidad 6. Familias de distribuciones de probabilidad</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
       <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../cursos/estadistica-inferencial/06-01-distribuciones-discretas.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Bernoulli, binomial, geométrica y Poisson</span></a>
+  <a href="../../cursos/estadistica-inferencial/06-01-discretas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Familias discretas de distribuciones</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../cursos/estadistica-inferencial/06-02-distribuciones-continuas.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Uniforme, exponencial, normal y Weibull</span></a>
+  <a href="../../cursos/estadistica-inferencial/06-02-continuas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Uniforme, exponencial y normal</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../cursos/estadistica-inferencial/06-03-ajuste-distribuciones.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Histogramas y ajuste de distribuciones</span></a>
+  <a href="../../cursos/estadistica-inferencial/06-03-otras-familias.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Gamma, beta, log-normal, Weibull y Gumbel</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../cursos/estadistica-inferencial/06-04-ajuste.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Relaciones entre distribuciones y ajuste de modelos</span></a>
   </div>
 </li>
       </ul>
@@ -311,31 +293,25 @@ ul.task-list li input[type="checkbox"] {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="false">
- <span class="menu-text" id="quarto-sidebar-section-7-label">Unidad 7. Introducción a la inferencia</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+ <span class="menu-text" id="quarto-sidebar-section-7-label">Unidad 7. Introducción a la inferencia estadística</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
       <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../cursos/estadistica-inferencial/07-01-modelos-estadisticos.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Modelos estadísticos, parámetros y estimandos</span></a>
+  <a href="../../cursos/estadistica-inferencial/07-01-modelos-muestras.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Modelos estadísticos y distribuciones muestrales</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../cursos/estadistica-inferencial/07-02-distribuciones-muestrales.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Estadísticos y distribuciones muestrales</span></a>
+  <a href="../../cursos/estadistica-inferencial/07-02-convergencia.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Desigualdades, ley de los grandes números y TCL</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../cursos/estadistica-inferencial/07-03-teorema-central-limite.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Teorema central del límite y simulación</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../../cursos/estadistica-inferencial/07-04-muestreo-evaluacion-ia.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Diseño de evaluaciones de IA y sesgos</span></a>
+  <a href="../../cursos/estadistica-inferencial/07-03-distribuciones-inferencia.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Distribuciones de referencia y formulación de la inferencia</span></a>
   </div>
 </li>
       </ul>
@@ -343,45 +319,123 @@ ul.task-list li input[type="checkbox"] {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="false">
- <span class="menu-text" id="quarto-sidebar-section-8-label">Unidad 8. Estimación e investigación aplicada</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+ <span class="menu-text" id="quarto-sidebar-section-8-label">Unidad 8. Estimación paramétrica</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
       <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../cursos/estadistica-inferencial/08-01-estimacion-puntual.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Estimación puntual, sesgo y consistencia</span></a>
+  <a href="../../cursos/estadistica-inferencial/08-01-estimadores.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Estimación puntual y propiedades de estimadores</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../cursos/estadistica-inferencial/08-02-intervalos.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Intervalos de confianza y cobertura</span></a>
+  <a href="../../cursos/estadistica-inferencial/08-02-momentos-verosimilitud.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Método de momentos y máxima verosimilitud</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../cursos/estadistica-inferencial/08-03-proporciones-diseno.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Proporciones y tamaño de muestra</span></a>
+  <a href="../../cursos/estadistica-inferencial/08-03-intervalos.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Intervalos de confianza para medias y varianzas</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../cursos/estadistica-inferencial/08-04-comparaciones-hipotesis.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Pruebas de hipótesis y comparación de sistemas</span></a>
+  <a href="../../cursos/estadistica-inferencial/08-04-proporciones-diseno.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Intervalos para proporciones y tamaño de muestra</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" aria-controls="quarto-sidebar-section-9" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-9-label">Unidad 9. Pruebas de hipótesis</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-9" aria-labelledby="quarto-sidebar-section-9-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../cursos/estadistica-inferencial/09-01-fundamentos-pruebas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Hipótesis, valor p, errores y potencia</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../cursos/estadistica-inferencial/08-05-proyecto-integrador.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Proyecto integrador: medir incertidumbre en tecnología</span></a>
+  <a href="../../cursos/estadistica-inferencial/09-02-medias-proporciones.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Contrastes para medias y proporciones</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../cursos/estadistica-inferencial/09-03-chi-anova.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Ji-cuadrada, ANOVA y relevancia práctica</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" aria-controls="quarto-sidebar-section-10" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-10-label">Unidad 10. Correlación y regresión</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-10" aria-labelledby="quarto-sidebar-section-10-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../cursos/estadistica-inferencial/10-01-regresion-simple.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Correlación y regresión lineal simple</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../cursos/estadistica-inferencial/10-02-inferencia-regresion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Inferencia y predicción en regresión</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../cursos/estadistica-inferencial/10-03-regresion-multiple.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Regresión múltiple, logística y validación</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-11" aria-controls="quarto-sidebar-section-11" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-11-label">Unidad 11. Métodos probabilísticos y estadísticos contemporáneos</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-11" aria-labelledby="quarto-sidebar-section-11-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../cursos/estadistica-inferencial/11-01-informacion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Entropía, entropía cruzada, KL y perplejidad</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../cursos/estadistica-inferencial/11-02-bayes-inferencia.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Introducción a la inferencia bayesiana</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../cursos/estadistica-inferencial/11-03-monte-carlo.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Métodos Monte Carlo y simulación</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../cursos/estadistica-inferencial/11-04-bootstrap-markov.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Bootstrap y cadenas de Markov</span></a>
   </div>
 </li>
       </ul>
   </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../cursos/estadistica-inferencial/laboratorios.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Laboratorios de aplicación</span></a>
+  <a href="../../cursos/estadistica-inferencial/bibliografia.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Bibliografía</span></a>
   </div>
 </li>
     </ul>
@@ -395,21 +449,21 @@ ul.task-list li input[type="checkbox"] {
    
   <ul>
   <li><a href="#presentación" id="toc-presentación" class="nav-link active" data-scroll-target="#presentación">Presentación</a></li>
-  <li><a href="#objetivos" id="toc-objetivos" class="nav-link" data-scroll-target="#objetivos">Objetivos</a></li>
-  <li><a href="#organización" id="toc-organización" class="nav-link" data-scroll-target="#organización">Organización</a>
+  <li><a href="#contenido" id="toc-contenido" class="nav-link" data-scroll-target="#contenido">Contenido</a>
   <ul class="collapse">
-  <li><a href="#unidad-1.-incertidumbre-y-modelación" id="toc-unidad-1.-incertidumbre-y-modelación" class="nav-link" data-scroll-target="#unidad-1.-incertidumbre-y-modelación">Unidad 1. Incertidumbre y modelación</a></li>
+  <li><a href="#unidad-1.-introducción-a-la-probabilidad-y-la-estadística" id="toc-unidad-1.-introducción-a-la-probabilidad-y-la-estadística" class="nav-link" data-scroll-target="#unidad-1.-introducción-a-la-probabilidad-y-la-estadística">Unidad 1. Introducción a la probabilidad y la estadística</a></li>
   <li><a href="#unidad-2.-modelos-de-probabilidad" id="toc-unidad-2.-modelos-de-probabilidad" class="nav-link" data-scroll-target="#unidad-2.-modelos-de-probabilidad">Unidad 2. Modelos de probabilidad</a></li>
-  <li><a href="#unidad-3.-espacios-finitos-y-numerables" id="toc-unidad-3.-espacios-finitos-y-numerables" class="nav-link" data-scroll-target="#unidad-3.-espacios-finitos-y-numerables">Unidad 3. Espacios finitos y numerables</a></li>
-  <li><a href="#unidad-4.-probabilidad-condicional-y-bayes" id="toc-unidad-4.-probabilidad-condicional-y-bayes" class="nav-link" data-scroll-target="#unidad-4.-probabilidad-condicional-y-bayes">Unidad 4. Probabilidad condicional y Bayes</a></li>
-  <li><a href="#unidad-5.-variables-aleatorias-y-momentos" id="toc-unidad-5.-variables-aleatorias-y-momentos" class="nav-link" data-scroll-target="#unidad-5.-variables-aleatorias-y-momentos">Unidad 5. Variables aleatorias y momentos</a></li>
-  <li><a href="#unidad-6.-distribuciones-y-ajuste" id="toc-unidad-6.-distribuciones-y-ajuste" class="nav-link" data-scroll-target="#unidad-6.-distribuciones-y-ajuste">Unidad 6. Distribuciones y ajuste</a></li>
-  <li><a href="#unidad-7.-introducción-a-la-inferencia" id="toc-unidad-7.-introducción-a-la-inferencia" class="nav-link" data-scroll-target="#unidad-7.-introducción-a-la-inferencia">Unidad 7. Introducción a la inferencia</a></li>
-  <li><a href="#unidad-8.-estimación-e-investigación-aplicada" id="toc-unidad-8.-estimación-e-investigación-aplicada" class="nav-link" data-scroll-target="#unidad-8.-estimación-e-investigación-aplicada">Unidad 8. Estimación e investigación aplicada</a></li>
+  <li><a href="#unidad-3.-espacios-muestrales-finitos-y-numerables" id="toc-unidad-3.-espacios-muestrales-finitos-y-numerables" class="nav-link" data-scroll-target="#unidad-3.-espacios-muestrales-finitos-y-numerables">Unidad 3. Espacios muestrales finitos y numerables</a></li>
+  <li><a href="#unidad-4.-propiedades-de-la-probabilidad" id="toc-unidad-4.-propiedades-de-la-probabilidad" class="nav-link" data-scroll-target="#unidad-4.-propiedades-de-la-probabilidad">Unidad 4. Propiedades de la probabilidad</a></li>
+  <li><a href="#unidad-5.-variables-aleatorias" id="toc-unidad-5.-variables-aleatorias" class="nav-link" data-scroll-target="#unidad-5.-variables-aleatorias">Unidad 5. Variables aleatorias</a></li>
+  <li><a href="#unidad-6.-familias-de-distribuciones-de-probabilidad" id="toc-unidad-6.-familias-de-distribuciones-de-probabilidad" class="nav-link" data-scroll-target="#unidad-6.-familias-de-distribuciones-de-probabilidad">Unidad 6. Familias de distribuciones de probabilidad</a></li>
+  <li><a href="#unidad-7.-introducción-a-la-inferencia-estadística" id="toc-unidad-7.-introducción-a-la-inferencia-estadística" class="nav-link" data-scroll-target="#unidad-7.-introducción-a-la-inferencia-estadística">Unidad 7. Introducción a la inferencia estadística</a></li>
+  <li><a href="#unidad-8.-estimación-paramétrica" id="toc-unidad-8.-estimación-paramétrica" class="nav-link" data-scroll-target="#unidad-8.-estimación-paramétrica">Unidad 8. Estimación paramétrica</a></li>
+  <li><a href="#unidad-9.-pruebas-de-hipótesis" id="toc-unidad-9.-pruebas-de-hipótesis" class="nav-link" data-scroll-target="#unidad-9.-pruebas-de-hipótesis">Unidad 9. Pruebas de hipótesis</a></li>
+  <li><a href="#unidad-10.-correlación-y-regresión" id="toc-unidad-10.-correlación-y-regresión" class="nav-link" data-scroll-target="#unidad-10.-correlación-y-regresión">Unidad 10. Correlación y regresión</a></li>
+  <li><a href="#unidad-11.-métodos-probabilísticos-y-estadísticos-contemporáneos" id="toc-unidad-11.-métodos-probabilísticos-y-estadísticos-contemporáneos" class="nav-link" data-scroll-target="#unidad-11.-métodos-probabilísticos-y-estadísticos-contemporáneos">Unidad 11. Métodos probabilísticos y estadísticos contemporáneos</a></li>
   </ul></li>
-  <li><a href="#metodología" id="toc-metodología" class="nav-link" data-scroll-target="#metodología">Metodología</a></li>
-  <li><a href="#evaluación-sugerida" id="toc-evaluación-sugerida" class="nav-link" data-scroll-target="#evaluación-sugerida">Evaluación sugerida</a></li>
-  <li><a href="#bibliografía-y-fuentes-contemporáneas" id="toc-bibliografía-y-fuentes-contemporáneas" class="nav-link" data-scroll-target="#bibliografía-y-fuentes-contemporáneas">Bibliografía y fuentes contemporáneas</a></li>
+  <li><a href="#referencias" id="toc-referencias" class="nav-link" data-scroll-target="#referencias">Referencias</a></li>
   </ul>
 </nav>
     </div>
@@ -418,8 +472,8 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Estadística y Probabilidad</h1>
-<p class="subtitle lead">Modelos, incertidumbre e inferencia para ingeniería</p>
+<h1 class="title">Estadística Inferencial</h1>
+<p class="subtitle lead">Probabilidad, modelación e inferencia · Segunda edición</p>
 </div>
 
 
@@ -436,117 +490,104 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p><a href="../../cursos.html">← Volver al catálogo de cursos</a></p>
 <section id="presentación" class="level2">
 <h2 class="anchored" data-anchor-id="presentación">Presentación</h2>
-<p>La probabilidad estudia las consecuencias matemáticas de un modelo de incertidumbre; la estadística utiliza datos para investigar modelos, estimar cantidades desconocidas y tomar decisiones informadas. En este curso se desarrollan ambas perspectivas de manera integrada, siguiendo la progresión conceptual de las notas de Miguel Nakamura y María Guadalupe Russell (2012).</p>
-<p>Las lecciones contienen <strong>definiciones</strong>, una interpretación intuitiva, ejemplos numéricos resueltos, problemas de práctica y actividades de aplicación. Las situaciones de inteligencia artificial, robótica, software y animación están redactadas como <strong>escenarios didácticos</strong>: cuando aparecen cifras, son datos simulados salvo que se indique explícitamente una fuente empírica.</p>
+<p>En este curso construiremos las herramientas matemáticas que nos permiten describir fenómenos aleatorios, formular modelos e inferir propiedades a partir de observaciones. Seguiremos la secuencia de las notas de Miguel Nakamura y María Guadalupe Russell (2012) en las primeras ocho unidades, con reorganizaciones de algunos resultados y ampliaciones propias en muestreo, distribuciones y estimación. Las unidades IX–XI desarrollan temas que complementan esas notas.</p>
+<p>Trabajaremos con definiciones, intuiciones, demostraciones seleccionadas y ejemplos resueltos. Conviene intentar los ejercicios antes de desplegar las respuestas. Las aplicaciones se presentan como anexos; las cifras de los ejemplos son didácticas o simuladas, no mediciones de los estudios citados. Necesitaremos álgebra, funciones, sumas y series, derivadas e integrales elementales; para regresión múltiple retomaremos álgebra lineal. El código opcional puede ejecutarse fuera de Quarto.</p>
 </section>
-<section id="objetivos" class="level2">
-<h2 class="anchored" data-anchor-id="objetivos">Objetivos</h2>
-<ol type="1">
-<li>Formular espacios de probabilidad y realizar cálculos con eventos y variables aleatorias.</li>
-<li>Identificar supuestos de distribuciones, inferencia y muestreo.</li>
-<li>Interpretar variación, incertidumbre, estimación y cobertura de intervalos.</li>
-<li>Diseñar evaluaciones reproducibles para tecnologías actuales.</li>
-<li>Distinguir un cálculo correcto de una conclusión sustentada por datos válidos.</li>
-</ol>
-</section>
-<section id="organización" class="level2">
-<h2 class="anchored" data-anchor-id="organización">Organización</h2>
-<section id="unidad-1.-incertidumbre-y-modelación" class="level3">
-<h3 class="anchored" data-anchor-id="unidad-1.-incertidumbre-y-modelación">Unidad 1. Incertidumbre y modelación</h3>
+<section id="contenido" class="level2">
+<h2 class="anchored" data-anchor-id="contenido">Contenido</h2>
+<section id="unidad-1.-introducción-a-la-probabilidad-y-la-estadística" class="level3">
+<h3 class="anchored" data-anchor-id="unidad-1.-introducción-a-la-probabilidad-y-la-estadística">Unidad 1. Introducción a la probabilidad y la estadística</h3>
 <ul>
-<li><a href="../../cursos/estadistica-inferencial/01-01-probabilidad-estadistica.html">Probabilidad, estadística y preguntas inferenciales</a></li>
-<li><a href="../../cursos/estadistica-inferencial/01-02-modelacion-validacion.html">Modelación, incertidumbre y validación</a></li>
-<li><a href="../../cursos/estadistica-inferencial/01-03-datos-muestreo.html">Poblaciones, muestras y mecanismos de selección</a></li>
+<li><a href="../../cursos/estadistica-inferencial/01-01-modelacion.html">Probabilidad, estadística y modelación</a></li>
+<li><a href="../../cursos/estadistica-inferencial/01-02-muestreo-descriptiva.html">Poblaciones, muestras y descripción de datos</a></li>
 </ul>
 </section>
 <section id="unidad-2.-modelos-de-probabilidad" class="level3">
 <h3 class="anchored" data-anchor-id="unidad-2.-modelos-de-probabilidad">Unidad 2. Modelos de probabilidad</h3>
 <ul>
-<li><a href="../../cursos/estadistica-inferencial/02-01-espacio-muestral.html">Espacio muestral y eventos</a></li>
-<li><a href="../../cursos/estadistica-inferencial/02-02-sigma-algebra.html">Álgebras de eventos y medibilidad</a></li>
-<li><a href="../../cursos/estadistica-inferencial/02-03-axiomas.html">Medida de probabilidad y axiomas</a></li>
+<li><a href="../../cursos/estadistica-inferencial/02-01-eventos.html">Espacios muestrales, eventos y σ-álgebras</a></li>
+<li><a href="../../cursos/estadistica-inferencial/02-02-medida.html">Medidas de probabilidad y sus axiomas</a></li>
 </ul>
 </section>
-<section id="unidad-3.-espacios-finitos-y-numerables" class="level3">
-<h3 class="anchored" data-anchor-id="unidad-3.-espacios-finitos-y-numerables">Unidad 3. Espacios finitos y numerables</h3>
+<section id="unidad-3.-espacios-muestrales-finitos-y-numerables" class="level3">
+<h3 class="anchored" data-anchor-id="unidad-3.-espacios-muestrales-finitos-y-numerables">Unidad 3. Espacios muestrales finitos y numerables</h3>
 <ul>
-<li><a href="../../cursos/estadistica-inferencial/03-01-espacios-finitos.html">Espacios finitos, uniformidad y conteo</a></li>
-<li><a href="../../cursos/estadistica-inferencial/03-02-espacios-numerables.html">Modelos numerables y series</a></li>
+<li><a href="../../cursos/estadistica-inferencial/03-01-conteo.html">Espacios finitos y técnicas de conteo</a></li>
+<li><a href="../../cursos/estadistica-inferencial/03-02-numerables.html">Espacios numerables y probabilidad mediante series</a></li>
 </ul>
 </section>
-<section id="unidad-4.-probabilidad-condicional-y-bayes" class="level3">
-<h3 class="anchored" data-anchor-id="unidad-4.-probabilidad-condicional-y-bayes">Unidad 4. Probabilidad condicional y Bayes</h3>
+<section id="unidad-4.-propiedades-de-la-probabilidad" class="level3">
+<h3 class="anchored" data-anchor-id="unidad-4.-propiedades-de-la-probabilidad">Unidad 4. Propiedades de la probabilidad</h3>
 <ul>
-<li><a href="../../cursos/estadistica-inferencial/04-01-reglas.html">Reglas elementales de probabilidad</a></li>
-<li><a href="../../cursos/estadistica-inferencial/04-02-condicional.html">Condicional e independencia</a></li>
-<li><a href="../../cursos/estadistica-inferencial/04-03-bayes.html">Probabilidad total y Bayes</a></li>
+<li><a href="../../cursos/estadistica-inferencial/04-01-leyes-condicional.html">Leyes de probabilidad y probabilidad condicional</a></li>
+<li><a href="../../cursos/estadistica-inferencial/04-02-independencia-bayes.html">Independencia, probabilidad total y Bayes</a></li>
 </ul>
 </section>
-<section id="unidad-5.-variables-aleatorias-y-momentos" class="level3">
-<h3 class="anchored" data-anchor-id="unidad-5.-variables-aleatorias-y-momentos">Unidad 5. Variables aleatorias y momentos</h3>
+<section id="unidad-5.-variables-aleatorias" class="level3">
+<h3 class="anchored" data-anchor-id="unidad-5.-variables-aleatorias">Unidad 5. Variables aleatorias</h3>
 <ul>
-<li><a href="../../cursos/estadistica-inferencial/05-01-variables-aleatorias.html">Variables aleatorias y distribuciones</a></li>
-<li><a href="../../cursos/estadistica-inferencial/05-02-funciones-distribucion.html">Masa, densidad y función de distribución</a></li>
-<li><a href="../../cursos/estadistica-inferencial/05-03-esperanza-varianza.html">Esperanza, varianza y covarianza</a></li>
-<li><a href="../../cursos/estadistica-inferencial/05-04-ley-grandes-numeros.html">Chebyshev y ley de los grandes números</a></li>
+<li><a href="../../cursos/estadistica-inferencial/05-01-variable-distribucion.html">Variables aleatorias y funciones de distribución</a></li>
+<li><a href="../../cursos/estadistica-inferencial/05-02-transformaciones-momentos.html">Transformaciones, esperanza y momentos</a></li>
+<li><a href="../../cursos/estadistica-inferencial/05-03-conjuntas.html">Distribuciones conjuntas, independencia y covarianza</a></li>
 </ul>
 </section>
-<section id="unidad-6.-distribuciones-y-ajuste" class="level3">
-<h3 class="anchored" data-anchor-id="unidad-6.-distribuciones-y-ajuste">Unidad 6. Distribuciones y ajuste</h3>
+<section id="unidad-6.-familias-de-distribuciones-de-probabilidad" class="level3">
+<h3 class="anchored" data-anchor-id="unidad-6.-familias-de-distribuciones-de-probabilidad">Unidad 6. Familias de distribuciones de probabilidad</h3>
 <ul>
-<li><a href="../../cursos/estadistica-inferencial/06-01-distribuciones-discretas.html">Bernoulli, binomial, geométrica y Poisson</a></li>
-<li><a href="../../cursos/estadistica-inferencial/06-02-distribuciones-continuas.html">Uniforme, exponencial, normal y Weibull</a></li>
-<li><a href="../../cursos/estadistica-inferencial/06-03-ajuste-distribuciones.html">Histogramas y ajuste de distribuciones</a></li>
+<li><a href="../../cursos/estadistica-inferencial/06-01-discretas.html">Familias discretas de distribuciones</a></li>
+<li><a href="../../cursos/estadistica-inferencial/06-02-continuas.html">Uniforme, exponencial y normal</a></li>
+<li><a href="../../cursos/estadistica-inferencial/06-03-otras-familias.html">Gamma, beta, log-normal, Weibull y Gumbel</a></li>
+<li><a href="../../cursos/estadistica-inferencial/06-04-ajuste.html">Relaciones entre distribuciones y ajuste de modelos</a></li>
 </ul>
 </section>
-<section id="unidad-7.-introducción-a-la-inferencia" class="level3">
-<h3 class="anchored" data-anchor-id="unidad-7.-introducción-a-la-inferencia">Unidad 7. Introducción a la inferencia</h3>
+<section id="unidad-7.-introducción-a-la-inferencia-estadística" class="level3">
+<h3 class="anchored" data-anchor-id="unidad-7.-introducción-a-la-inferencia-estadística">Unidad 7. Introducción a la inferencia estadística</h3>
 <ul>
-<li><a href="../../cursos/estadistica-inferencial/07-01-modelos-estadisticos.html">Modelos estadísticos, parámetros y estimandos</a></li>
-<li><a href="../../cursos/estadistica-inferencial/07-02-distribuciones-muestrales.html">Estadísticos y distribuciones muestrales</a></li>
-<li><a href="../../cursos/estadistica-inferencial/07-03-teorema-central-limite.html">Teorema central del límite y simulación</a></li>
-<li><a href="../../cursos/estadistica-inferencial/07-04-muestreo-evaluacion-ia.html">Diseño de evaluaciones de IA y sesgos</a></li>
+<li><a href="../../cursos/estadistica-inferencial/07-01-modelos-muestras.html">Modelos estadísticos y distribuciones muestrales</a></li>
+<li><a href="../../cursos/estadistica-inferencial/07-02-convergencia.html">Desigualdades, ley de los grandes números y TCL</a></li>
+<li><a href="../../cursos/estadistica-inferencial/07-03-distribuciones-inferencia.html">Distribuciones de referencia y formulación de la inferencia</a></li>
 </ul>
 </section>
-<section id="unidad-8.-estimación-e-investigación-aplicada" class="level3">
-<h3 class="anchored" data-anchor-id="unidad-8.-estimación-e-investigación-aplicada">Unidad 8. Estimación e investigación aplicada</h3>
+<section id="unidad-8.-estimación-paramétrica" class="level3">
+<h3 class="anchored" data-anchor-id="unidad-8.-estimación-paramétrica">Unidad 8. Estimación paramétrica</h3>
 <ul>
-<li><p><a href="../../cursos/estadistica-inferencial/08-01-estimacion-puntual.html">Estimación puntual, sesgo y consistencia</a></p></li>
-<li><p><a href="../../cursos/estadistica-inferencial/08-02-intervalos.html">Intervalos de confianza y cobertura</a></p></li>
-<li><p><a href="../../cursos/estadistica-inferencial/08-03-proporciones-diseno.html">Proporciones y tamaño de muestra</a></p></li>
-<li><p><a href="../../cursos/estadistica-inferencial/08-04-comparaciones-hipotesis.html">Pruebas de hipótesis y comparación de sistemas</a></p></li>
-<li><p><a href="../../cursos/estadistica-inferencial/08-05-proyecto-integrador.html">Proyecto integrador: medir incertidumbre en tecnología</a></p></li>
-<li><p><a href="../../cursos/estadistica-inferencial/laboratorios.html">Laboratorios de aplicación</a></p></li>
+<li><a href="../../cursos/estadistica-inferencial/08-01-estimadores.html">Estimación puntual y propiedades de estimadores</a></li>
+<li><a href="../../cursos/estadistica-inferencial/08-02-momentos-verosimilitud.html">Método de momentos y máxima verosimilitud</a></li>
+<li><a href="../../cursos/estadistica-inferencial/08-03-intervalos.html">Intervalos de confianza para medias y varianzas</a></li>
+<li><a href="../../cursos/estadistica-inferencial/08-04-proporciones-diseno.html">Intervalos para proporciones y tamaño de muestra</a></li>
 </ul>
 </section>
-</section>
-<section id="metodología" class="level2">
-<h2 class="anchored" data-anchor-id="metodología">Metodología</h2>
-<p>Cada lección puede utilizarse en aula o estudio independiente. Se recomienda resolver primero los ejercicios manualmente y contrastarlos con una simulación reproducible cuando corresponda. Los argumentos y las limitaciones de los modelos forman parte de la evaluación.</p>
-</section>
-<section id="evaluación-sugerida" class="level2">
-<h2 class="anchored" data-anchor-id="evaluación-sugerida">Evaluación sugerida</h2>
+<section id="unidad-9.-pruebas-de-hipótesis" class="level3">
+<h3 class="anchored" data-anchor-id="unidad-9.-pruebas-de-hipótesis">Unidad 9. Pruebas de hipótesis</h3>
 <ul>
-<li>Problemas y actividades numéricas: <strong>35%</strong>.</li>
-<li>Prácticas de simulación y análisis de datos: <strong>25%</strong>.</li>
-<li>Dos evaluaciones conceptuales y procedimentales: <strong>20%</strong>.</li>
-<li>Proyecto integrador con reporte reproducible: <strong>20%</strong>.</li>
+<li><a href="../../cursos/estadistica-inferencial/09-01-fundamentos-pruebas.html">Hipótesis, valor p, errores y potencia</a></li>
+<li><a href="../../cursos/estadistica-inferencial/09-02-medias-proporciones.html">Contrastes para medias y proporciones</a></li>
+<li><a href="../../cursos/estadistica-inferencial/09-03-chi-anova.html">Ji-cuadrada, ANOVA y relevancia práctica</a></li>
 </ul>
 </section>
-<section id="bibliografía-y-fuentes-contemporáneas" class="level2">
-<h2 class="anchored" data-anchor-id="bibliografía-y-fuentes-contemporáneas">Bibliografía y fuentes contemporáneas</h2>
-<p><strong>Base del curso:</strong> Nakamura, M., y Russell, M. G. (2012). <em>Notas curso Elementos de Estadística y Probabilidad</em>. Material facilitado por el docente.</p>
-<p><strong>Lecturas para ampliar aplicaciones (consultadas en noviembre de 2026):</strong></p>
+<section id="unidad-10.-correlación-y-regresión" class="level3">
+<h3 class="anchored" data-anchor-id="unidad-10.-correlación-y-regresión">Unidad 10. Correlación y regresión</h3>
 <ul>
-<li>NIST (2026). <a href="https://www.nist.gov/news-events/news/2026/02/new-report-expanding-ai-evaluation-toolbox-statistical-models"><em>Expanding the AI Evaluation Toolbox with Statistical Models</em></a>. Importancia de supuestos, estimandos e intervalos en evaluaciones de modelos de lenguaje.</li>
-<li>NIST (2024). <a href="https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"><em>AI Risk Management Framework: Generative AI Profile</em></a>. Evaluación, documentación y gestión de riesgos.</li>
-<li>Sakai et al.&nbsp;(2025). <a href="https://www.cg.tuwien.ac.at/research/publications/2025/sakai-2025-stater/"><em>Statistical Error Reduction for Monte Carlo Rendering</em></a>. Varianza y muestreo en renderizado.</li>
-<li><a href="https://graphsearch.epfl.ch/en/lecture/0_1zaskzl3">EPFL: Kalman Filters—Estimation and Localization</a>. Aplicaciones de modelos de error y fusión de mediciones en robótica.</li>
+<li><a href="../../cursos/estadistica-inferencial/10-01-regresion-simple.html">Correlación y regresión lineal simple</a></li>
+<li><a href="../../cursos/estadistica-inferencial/10-02-inferencia-regresion.html">Inferencia y predicción en regresión</a></li>
+<li><a href="../../cursos/estadistica-inferencial/10-03-regresion-multiple.html">Regresión múltiple, logística y validación</a></li>
 </ul>
-<p><strong>Nota metodológica:</strong> Estas lecturas se usan para contextualizar aplicaciones, no para atribuir a las notas de 2012 tecnologías o resultados posteriores.</p>
+</section>
+<section id="unidad-11.-métodos-probabilísticos-y-estadísticos-contemporáneos" class="level3">
+<h3 class="anchored" data-anchor-id="unidad-11.-métodos-probabilísticos-y-estadísticos-contemporáneos">Unidad 11. Métodos probabilísticos y estadísticos contemporáneos</h3>
+<ul>
+<li><a href="../../cursos/estadistica-inferencial/11-01-informacion.html">Entropía, entropía cruzada, KL y perplejidad</a></li>
+<li><a href="../../cursos/estadistica-inferencial/11-02-bayes-inferencia.html">Introducción a la inferencia bayesiana</a></li>
+<li><a href="../../cursos/estadistica-inferencial/11-03-monte-carlo.html">Métodos Monte Carlo y simulación</a></li>
+<li><a href="../../cursos/estadistica-inferencial/11-04-bootstrap-markov.html">Bootstrap y cadenas de Markov</a></li>
+</ul>
+</section>
+</section>
+<section id="referencias" class="level2">
+<h2 class="anchored" data-anchor-id="referencias">Referencias</h2>
+<p>Consulta la <a href="../../cursos/estadistica-inferencial/bibliografia.html">bibliografía general</a>.</p>
 
 
 </section>
@@ -1032,8 +1073,8 @@ ul.task-list li input[type="checkbox"] {
   <div class="nav-page nav-page-previous">
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../../cursos/estadistica-inferencial/01-01-probabilidad-estadistica.html" class="pagination-link" aria-label="Probabilidad, estadística y preguntas inferenciales">
-        <span class="nav-page-text">Probabilidad, estadística y preguntas inferenciales</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../../cursos/estadistica-inferencial/01-01-modelacion.html" class="pagination-link" aria-label="Probabilidad, estadística y modelación">
+        <span class="nav-page-text">Probabilidad, estadística y modelación</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Una primera idea de límite y discontinuidades removibles – J2Lyra</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../cursos/precalculo/05-03-asintotas.html" rel="next">
+<link href="../../cursos/precalculo/05-01-racionales.html" rel="prev">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-2d6878a0cbbbb92baba035c51c0899be.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No se han encontrado resultados",
+    "search-matching-documents-text": "documentos encontrados",
+    "search-copy-link-title": "Copiar el enlace en la búsqueda",
+    "search-hide-matches-text": "Ocultar resultados adicionales",
+    "search-more-match-text": "resultado adicional en este documento",
+    "search-more-matches-text": "resultados adicionales en este documento",
+    "search-clear-button-title": "Borrar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Buscar"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../styles.css">
+</head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Saltar al contenido principal</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Sitio web">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">J2Lyra</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Navegación de palanca" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Inicio</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../cursos.html"> 
+<span class="menu-text">Cursos</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../olimpiadas/index.html"> 
+<span class="menu-text">Olimpiadas</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../investigacion.html"> 
+<span class="menu-text">Investigación</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../about.html"> 
+<span class="menu-text">Sobre mí</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Alternar modo lector">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+            <div id="quarto-search" class="" title="Buscar"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Barra de herramientas">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Hilo de Ariadna"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../cursos/precalculo/05-01-racionales.html">Unidad 5. Funciones racionales</a></li><li class="breadcrumb-item"><a href="../../cursos/precalculo/05-02-limites-huecos.html">5.2. Una primera idea de límite y discontinuidades removibles</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Sección">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../cursos/precalculo/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Presentación del curso</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Unidad 1. Conjuntos y números reales</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../cursos/precalculo/01-01-conjuntos.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1.1. Conjuntos y operaciones</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../cursos/precalculo/01-02-reales.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1.2. Los números reales y sus propiedades</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../cursos/precalculo/01-03-intervalos-distancia.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1.3. Intervalos, valor absoluto y plano cartesiano</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Unidad 2. Funciones</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../cursos/precalculo/02-01-funciones.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2.1. Relaciones, funciones, dominio e imagen</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../cursos/precalculo/02-02-analisis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2.2. Análisis de gráficas y razón de cambio</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../cursos/precalculo/02-03-operaciones.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2.3. Operaciones, composición e inversas</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../cursos/precalculo/02-04-transformaciones.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2.4. Transformaciones de gráficas</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Unidad 3. Familias elementales de funciones</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../cursos/precalculo/03-01-afines-cuadraticas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3.1. Funciones constantes, afines y cuadráticas</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../cursos/precalculo/03-02-potencias-radicales.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3.2. Funciones potencia y radicales</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../cursos/precalculo/03-03-por-partes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3.3. Valor absoluto y funciones definidas por partes</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Unidad 4. Polinomios y funciones polinomiales</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../cursos/precalculo/04-01-polinomios.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4.1. Polinomios: estructura y operaciones</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../cursos/precalculo/04-02-division-raices.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4.2. División polinomial, raíces y multiplicidad</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../cursos/precalculo/04-03-graficas-polinomiales.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4.3. Gráficas y desigualdades polinomiales</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Unidad 5. Funciones racionales</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../cursos/precalculo/05-01-racionales.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5.1. Funciones racionales, dominio y operaciones</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../cursos/precalculo/05-02-limites-huecos.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">5.2. Una primera idea de límite y discontinuidades removibles</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../cursos/precalculo/05-03-asintotas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5.3. Asíntotas verticales, horizontales y oblicuas</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../cursos/precalculo/05-04-analisis-racional.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5.4. Análisis completo de funciones racionales</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Unidad 6. Funciones exponenciales y logarítmicas</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../cursos/precalculo/06-01-exponenciales.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6.1. Funciones exponenciales y crecimiento</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../cursos/precalculo/06-02-logaritmos.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6.2. Logaritmos, gráficas y ecuaciones</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">Unidad 7. Funciones trigonométricas</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../cursos/precalculo/07-01-angulos-circulo.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">7.1. Ángulos, radianes y círculo unitario</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../cursos/precalculo/07-02-funciones-trigonometricas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">7.2. Las seis funciones trigonométricas y sus gráficas</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../cursos/precalculo/07-03-identidades.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">7.3. Identidades trigonométricas</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../cursos/precalculo/07-04-ecuaciones-inversas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">7.4. Ecuaciones trigonométricas e inversas</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../cursos/precalculo/07-05-triangulos.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">7.5. Resolución de triángulos</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-8-label">Unidad 8. Números complejos</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../cursos/precalculo/08-01-complejos.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">8.1. Construcción y operaciones con números complejos</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../cursos/precalculo/08-02-forma-polar.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">8.2. Plano complejo, representación polar y fórmula de Euler</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../cursos/precalculo/08-03-raices-complejas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">8.3. Raíces complejas y factorización</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" aria-controls="quarto-sidebar-section-9" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-9-label">Unidad 9. Introducción al cálculo</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-9" aria-labelledby="quarto-sidebar-section-9-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../cursos/precalculo/09-01-limites.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">9.1. El límite: de la intuición a la definición</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../cursos/precalculo/09-02-leyes-limites.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">9.2. Propiedades y cálculo de límites</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../cursos/precalculo/09-03-continuidad.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">9.3. Continuidad y teorema del valor intermedio</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../cursos/precalculo/09-04-derivada.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">9.4. De la secante a la derivada</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../cursos/precalculo/09-05-integral.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">9.5. El problema del área y la integral definida</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../cursos/precalculo/bibliografia.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Bibliografía</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">En esta página</h2>
+   
+  <ul>
+  <li><a href="#acercarnos-sin-llegar" id="toc-acercarnos-sin-llegar" class="nav-link active" data-scroll-target="#acercarnos-sin-llegar">Acercarnos sin llegar</a></li>
+  <li><a href="#límites-laterales" id="toc-límites-laterales" class="nav-link" data-scroll-target="#límites-laterales">Límites laterales</a>
+  <ul class="collapse">
+  <li><a href="#ejemplo-1.-un-salto" id="toc-ejemplo-1.-un-salto" class="nav-link" data-scroll-target="#ejemplo-1.-un-salto">Ejemplo 1. Un salto</a></li>
+  </ul></li>
+  <li><a href="#discontinuidades-removibles" id="toc-discontinuidades-removibles" class="nav-link" data-scroll-target="#discontinuidades-removibles">Discontinuidades removibles</a>
+  <ul class="collapse">
+  <li><a href="#ejemplo-2.-encontrar-la-altura-del-hueco" id="toc-ejemplo-2.-encontrar-la-altura-del-hueco" class="nav-link" data-scroll-target="#ejemplo-2.-encontrar-la-altura-del-hueco">Ejemplo 2. Encontrar la altura del hueco</a></li>
+  </ul></li>
+  <li><a href="#comparar-multiplicidades" id="toc-comparar-multiplicidades" class="nav-link" data-scroll-target="#comparar-multiplicidades">Comparar multiplicidades</a>
+  <ul class="collapse">
+  <li><a href="#ejemplo-3.-cancelación-parcial" id="toc-ejemplo-3.-cancelación-parcial" class="nav-link" data-scroll-target="#ejemplo-3.-cancelación-parcial">Ejemplo 3. Cancelación parcial</a></li>
+  </ul></li>
+  <li><a href="#ejercicios" id="toc-ejercicios" class="nav-link" data-scroll-target="#ejercicios">Ejercicios</a></li>
+  <li><a href="#lecturas-complementarias" id="toc-lecturas-complementarias" class="nav-link" data-scroll-target="#lecturas-complementarias">Lecturas complementarias</a></li>
+  <li><a href="#bibliography" id="toc-bibliography" class="nav-link" data-scroll-target="#bibliography">Referencias de consulta</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Hilo de Ariadna"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../cursos/precalculo/05-01-racionales.html">Unidad 5. Funciones racionales</a></li><li class="breadcrumb-item"><a href="../../cursos/precalculo/05-02-limites-huecos.html">5.2. Una primera idea de límite y discontinuidades removibles</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Una primera idea de límite y discontinuidades removibles</h1>
+<p class="subtitle lead">Unidad 5. Funciones racionales</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="acercarnos-sin-llegar" class="level2">
+<h2 class="anchored" data-anchor-id="acercarnos-sin-llegar">Acercarnos sin llegar</h2>
+<p>En ocasiones, nos interesa lo que ocurre cerca de una entrada que la función no admite. Consideremos <span class="math inline">\(f(x)=(x^2-1)/(x-1)\)</span>. Sabemos que <span class="math inline">\(f(1)\)</span> no existe, pero para cualquier <span class="math inline">\(x\ne1\)</span> la expresión se reduce a <span class="math inline">\(x+1\)</span>. ¿Podemos decir algo sobre los valores cercanos a <span class="math inline">\(1\)</span> sin evaluar en ese punto?</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th><span class="math inline">\(x\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(0.9\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(0.99\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(0.999\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(1.001\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(1.01\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(1.1\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(f(x)\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.9\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.99\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.999\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.001\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.01\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(2.1\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>Observamos que las salidas se aproximan a <span class="math inline">\(2\)</span> tanto desde la izquierda como desde la derecha. Escribimos <span class="math inline">\(\lim_{x\to1}f(x)=2\)</span>.</p>
+<p><strong>Idea intuitiva de límite.</strong> Decimos que <span class="math inline">\(f(x)\)</span> tiende a <span class="math inline">\(L\)</span> cuando <span class="math inline">\(x\)</span> tiende a <span class="math inline">\(a\)</span> si podemos conseguir que <span class="math inline">\(f(x)\)</span> esté tan cerca de <span class="math inline">\(L\)</span> como deseemos tomando <span class="math inline">\(x\)</span> suficientemente cerca de <span class="math inline">\(a\)</span>, sin exigir <span class="math inline">\(x=a\)</span>. Por ahora usaremos esta idea y las propiedades algebraicas conocidas; en la Unidad IX la formularemos mediante <span class="math inline">\(\varepsilon\)</span> y <span class="math inline">\(\delta\)</span>.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figuras/hueco.svg" class="img-fluid figure-img"></p>
+<figcaption>El hueco en <span class="math inline">\((1,2)\)</span> no impide que exista el límite.</figcaption>
+</figure>
+</div>
+<p>No confundamos tres preguntas distintas: ¿está definida <span class="math inline">\(f(a)\)</span>?, ¿existe el límite al acercarnos a <span class="math inline">\(a\)</span>?, ¿coinciden ambos valores? El límite no depende del valor asignado en el punto. Si una nueva función coincide con <span class="math inline">\(f\)</span> salvo en <span class="math inline">\(1\)</span> y toma <span class="math inline">\(g(1)=20\)</span>, su límite sigue siendo <span class="math inline">\(2\)</span>.</p>
+</section>
+<section id="límites-laterales" class="level2">
+<h2 class="anchored" data-anchor-id="límites-laterales">Límites laterales</h2>
+<p>Escribimos <span class="math inline">\(\lim_{x\to a^-}f(x)\)</span> para el comportamiento al acercarnos por valores menores que <span class="math inline">\(a\)</span>, y <span class="math inline">\(\lim_{x\to a^+}f(x)\)</span> por valores mayores. Cuando ambos lados del dominio se acumulan en <span class="math inline">\(a\)</span>, un límite finito bilateral existe exactamente cuando los dos límites laterales existen y son iguales.</p>
+<section id="ejemplo-1.-un-salto" class="level3">
+<h3 class="anchored" data-anchor-id="ejemplo-1.-un-salto">Ejemplo 1. Un salto</h3>
+<p>Sea <span class="math inline">\(g(x)=1\)</span> para <span class="math inline">\(x&lt;0\)</span>, y <span class="math inline">\(g(x)=3\)</span> para <span class="math inline">\(x\ge0\)</span>. Cuando nos acercamos a cero por la izquierda, obtenemos siempre 1; por la derecha, siempre 3. No hay un único límite bilateral. Aunque <span class="math inline">\(g(0)=3\)</span>, eso no elimina el desacuerdo entre los lados.</p>
+</section>
+</section>
+<section id="discontinuidades-removibles" class="level2">
+<h2 class="anchored" data-anchor-id="discontinuidades-removibles">Discontinuidades removibles</h2>
+<p><strong>Definición.</strong> En un punto de acumulación <span class="math inline">\(a\)</span>, una discontinuidad removible ocurre cuando existe un límite finito <span class="math inline">\(L\)</span> de <span class="math inline">\(f\)</span> al acercarnos a <span class="math inline">\(a\)</span>, pero <span class="math inline">\(f(a)\)</span> no está definida o es distinta de <span class="math inline">\(L\)</span>. Podemos construir una extensión continua en ese punto asignando <span class="math inline">\(L\)</span> como valor.</p>
+<section id="ejemplo-2.-encontrar-la-altura-del-hueco" class="level3">
+<h3 class="anchored" data-anchor-id="ejemplo-2.-encontrar-la-altura-del-hueco">Ejemplo 2. Encontrar la altura del hueco</h3>
+<p>Sea <span class="math inline">\(r(x)=(x^2-4)/(x^2-3x+2)\)</span>. Factorizamos:</p>
+<p><span class="math display">\[r(x)=\frac{(x-2)(x+2)}{(x-2)(x-1)}=\frac{x+2}{x-1},\quad x\ne1,2.\]</span></p>
+<p>Al acercarnos a <span class="math inline">\(2\)</span>, el denominador simplificado tiende a <span class="math inline">\(1\)</span> y el numerador a <span class="math inline">\(4\)</span>. Por tanto <span class="math inline">\(\lim_{x\to2}r(x)=4\)</span>, y el hueco está en <span class="math inline">\((2,4)\)</span>. No podemos hacer lo mismo en <span class="math inline">\(1\)</span>, donde el denominador simplificado aún se anula. Estudiaremos esa situación en el siguiente capítulo.</p>
+</section>
+</section>
+<section id="comparar-multiplicidades" class="level2">
+<h2 class="anchored" data-anchor-id="comparar-multiplicidades">Comparar multiplicidades</h2>
+<p>Si <span class="math inline">\(p=(x-a)^m u\)</span> y <span class="math inline">\(q=(x-a)^n v\)</span>, con <span class="math inline">\(u(a),v(a)\ne0\)</span>, para <span class="math inline">\(x\ne a\)</span> podemos escribir <span class="math inline">\(f=(x-a)^{m-n}u/v\)</span>. Si <span class="math inline">\(n&gt;0\)</span> y <span class="math inline">\(m\ge n\)</span>, el límite es finito: vale <span class="math inline">\(u(a)/v(a)\)</span> cuando <span class="math inline">\(m=n\)</span>, y cero cuando <span class="math inline">\(m&gt;n\)</span>. Si <span class="math inline">\(m&lt;n\)</span>, la potencia negativa hace que la magnitud crezca sin cota. La comparación de multiplicidades es más informativa que la mera presencia de un factor común.</p>
+<section id="ejemplo-3.-cancelación-parcial" class="level3">
+<h3 class="anchored" data-anchor-id="ejemplo-3.-cancelación-parcial">Ejemplo 3. Cancelación parcial</h3>
+<p>En <span class="math inline">\((x-1)^2/(x-1)^3=1/(x-1)\)</span>, cancelamos dos factores, pero permanece uno en el denominador. Por ello no hay un hueco con altura finita. En <span class="math inline">\((x-1)^3/(x-1)^2=x-1\)</span>, sí hay un hueco, ahora en <span class="math inline">\((1,0)\)</span>.</p>
+</section>
+</section>
+<section id="ejercicios" class="level2">
+<h2 class="anchored" data-anchor-id="ejercicios">Ejercicios</h2>
+<ol type="1">
+<li>Construyamos una tabla de valores cercanos a <span class="math inline">\(2\)</span> para <span class="math inline">\((x^2-4)/(x-2)\)</span> y conjeturemos el límite.</li>
+<li>Hallemos el límite y el hueco de <span class="math inline">\((x^2+x-6)/(x-2)\)</span>.</li>
+<li>Clasifiquemos la exclusión de <span class="math inline">\(x=-1\)</span> en <span class="math inline">\((x+1)^2/(x+1)\)</span> y <span class="math inline">\((x+1)/(x+1)^2\)</span>.</li>
+<li>Definamos un valor para <span class="math inline">\(f(3)\)</span> que elimine el hueco de <span class="math inline">\((x^2-9)/(x-3)\)</span>.</li>
+<li>Consideremos <span class="math inline">\(f(x)=x+2\)</span> si <span class="math inline">\(x&lt;1\)</span>, y <span class="math inline">\(2x\)</span> si <span class="math inline">\(x\ge1\)</span>. Encontremos límites laterales en 1 y decidamos si hay límite bilateral.</li>
+<li>Demos una función definida en <span class="math inline">\(a=0\)</span> cuyo límite en cero exista pero sea distinto de <span class="math inline">\(f(0)\)</span>.</li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Respuestas
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li><span class="math inline">\(4\)</span>. 2. <span class="math inline">\((x+3)\)</span> para <span class="math inline">\(x\ne2\)</span>; límite 5, hueco <span class="math inline">\((2,5)\)</span>. 3. Hueco con altura cero; crecimiento sin cota, respectivamente. 4. <span class="math inline">\(6\)</span>. 5. Izquierda 3, derecha 2; no existe. 6. <span class="math inline">\(f(x)=x\)</span> si <span class="math inline">\(x\ne0\)</span>, <span class="math inline">\(f(0)=1\)</span>.</li>
+</ol>
+</div>
+</div>
+</div>
+</section>
+<section id="lecturas-complementarias" class="level2">
+<h2 class="anchored" data-anchor-id="lecturas-complementarias">Lecturas complementarias</h2>
+<p>Para profundizar en gráficas racionales y la idea de límite, consultemos <span class="citation" data-cites="abramson2021 stewart2016 strang2016">(<a href="#ref-abramson2021" role="doc-biblioref">Abramson 2021</a>; <a href="#ref-stewart2016" role="doc-biblioref">Stewart et&nbsp;al. 2016</a>; <a href="#ref-strang2016" role="doc-biblioref">Strang y Herman 2016</a>)</span>. En la <a href="../../cursos/precalculo/bibliografia.html">bibliografía general</a> encontraremos enlaces de consulta.</p>
+
+
+</section>
+<section id="bibliography" class="level1 unnumbered">
+
+
+</section>
+
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">Referencias de consulta</h2><div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-abramson2021" class="csl-entry" role="listitem">
+Abramson, Jay. 2021. <em>Precalculus 2e</em>. 2.ª ed. OpenStax. <a href="https://openstax.org/books/precalculus-2e/pages/1-introduction-to-functions">https://openstax.org/books/precalculus-2e/pages/1-introduction-to-functions</a>.
+</div>
+<div id="ref-stewart2016" class="csl-entry" role="listitem">
+Stewart, James, Lothar Redlin, y Saleem Watson. 2016. <em>Precalculus: Mathematics for Calculus</em>. 7.ª ed. Cengage. <a href="https://www.cengage.com/c/precalculus-mathematics-for-calculus-7e-stewart-redlin-watson/9781305071759">https://www.cengage.com/c/precalculus-mathematics-for-calculus-7e-stewart-redlin-watson/9781305071759</a>.
+</div>
+<div id="ref-strang2016" class="csl-entry" role="listitem">
+Strang, Gilbert, y Edwin Herman. 2016. <em>Calculus Volume 1</em>. OpenStax. <a href="https://openstax.org/books/calculus-volume-1/pages/1-introduction">https://openstax.org/books/calculus-volume-1/pages/1-introduction</a>.
+</div>
+</div></section></div></main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiado");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiado");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/j2lyra\.github\.io\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Código desplazable","output":"Salida desplazable"};
+  </script>
+<nav class="page-navigation" aria-label="Página">
+  <div class="nav-page nav-page-previous">
+      <a href="../../cursos/precalculo/05-01-racionales.html" class="pagination-link" aria-label="5.1. Funciones racionales, dominio y operaciones">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">5.1. Funciones racionales, dominio y operaciones</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../../cursos/precalculo/05-03-asintotas.html" class="pagination-link" aria-label="5.3. Asíntotas verticales, horizontales y oblicuas">
+        <span class="nav-page-text">5.3. Asíntotas verticales, horizontales y oblicuas</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+<script src="../../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>
